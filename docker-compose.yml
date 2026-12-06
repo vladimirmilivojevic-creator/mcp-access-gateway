@@ -1,0 +1,40 @@
+# Full stack locally: PostgreSQL with pgvector, the gateway, and the web console.
+#   docker compose up --build   ->  console http://localhost:3000, gateway http://localhost:8080
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: gateway
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d gateway"]
+      interval: 5s
+      retries: 10
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  gateway:
+    build: ./gateway
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/gateway
+      PUBLIC_URL: http://localhost:8080
+      CONSOLE_ORIGINS: http://localhost:3000
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8080
+    ports:
+      - "3000:3000"
+    depends_on:
+      - gateway
+
+volumes:
+  pgdata:
