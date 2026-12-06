@@ -103,6 +103,7 @@ Docker images and Kubernetes manifests validated on every push.
 ## Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}} }%%
 flowchart LR
   subgraph clients["AI clients"]
     agent["Coding agent"]
@@ -111,16 +112,20 @@ flowchart LR
   end
 
   subgraph gateway["MCP Access Gateway"]
-    broker["Identity broker<br/>one token per person"]
-    mcp["MCP endpoint<br/>search · fetch · invoke"]
+    broker["`Identity broker
+    one token per person`"]
+    mcp["`MCP endpoint
+    search, fetch, invoke`"]
     policy["Policy rules"]
     registry[("registry.yaml")]
-    index[("Index<br/>pgvector + keyword")]
-    audit[("Audit log<br/>append-only")]
+    index[("`Index
+    pgvector + keyword`")]
+    audit[("`Audit log
+    append-only`")]
   end
 
-  subgraph sources["MCP sources: one registry entry each"]
-    skills["Skills & Experience"]
+  subgraph sources["Sources (MCP servers)"]
+    skills["Skills and experience"]
     docs["Official documents"]
   end
 
@@ -131,8 +136,8 @@ flowchart LR
   mcp --> policy
   policy --> registry
   mcp -- "token exchange" --> broker
-  mcp -- "narrowed token, aud = source" --> skills
-  mcp -- "narrowed token, aud = source" --> docs
+  mcp -- "narrowed token" --> skills
+  mcp -- "narrowed token" --> docs
   mcp --> index
   mcp --> audit
 ```
@@ -225,11 +230,18 @@ Denials are explicit and machine-readable, for example
 ## CI
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}} }%%
 flowchart LR
-  push["push or pull request"] --> gw["Gateway<br/>lint · format · types<br/>115 tests on PostgreSQL + pgvector<br/>coverage gate · pin check · k6"]
-  push --> web["Console<br/>lint · types · format · build"]
-  push --> img["Docker images<br/>kubeconform"]
-  gw --> e2e["Playwright end-to-end<br/>gateway on PostgreSQL"]
+  push["push or pull request"] --> gw["`**Gateway**
+  lint, format, types
+  115 tests on PostgreSQL
+  coverage gate, pins, k6`"]
+  push --> web["`**Console**
+  lint, types, format, build`"]
+  push --> img["`**Docker images**
+  kubeconform`"]
+  gw --> e2e["`**Playwright e2e**
+  gateway on PostgreSQL`"]
   web --> e2e
 ```
 
