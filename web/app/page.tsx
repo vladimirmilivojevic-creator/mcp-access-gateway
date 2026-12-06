@@ -40,8 +40,8 @@ export default function Home() {
       </h2>
       <LoginCards />
       <p className="mt-10 text-xs text-slate-500">
-        Demo sign-in without a password; in production people sign in with Entra ID through
-        Keycloak. All people, documents and projects are fictional.
+        Demo sign-in without a password. A real deployment signs people in through the company
+        identity provider. All people, documents and projects are fictional.
       </p>
     </main>
   );
