@@ -38,6 +38,12 @@ function connectPostgres(databaseUrl: string): Db {
     max: 5,
     idleTimeoutMillis: 10_000,
   });
+  // The server may close idle connections at any time (Neon does when it scales to zero).
+  // pg re-emits that on the pool, and an 'error' event without a listener ends the process.
+  // The pool already drops the broken client and opens a new one on the next query.
+  pool.on('error', (error: Error & { code?: string }) => {
+    console.warn(JSON.stringify({ level: 'warn', msg: 'idle database connection closed', code: error.code }));
+  });
   const wrap = (client: pg.Pool | pg.PoolClient): Db => ({
     async query<T>(sql: string, params: unknown[] = []) {
       const result = await client.query(sql, params);

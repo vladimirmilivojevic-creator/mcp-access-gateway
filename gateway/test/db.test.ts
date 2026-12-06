@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Broker } from '../src/broker.js';
 import { loadConfig } from '../src/config.js';
-import { migrate, normalizeDatabaseUrl, type Db } from '../src/db.js';
+import { connect, migrate, normalizeDatabaseUrl, type Db } from '../src/db.js';
 import { chunkText } from '../src/indexer.js';
 import { loadRegistry } from '../src/registry.js';
 import { freshDb, PUBLIC_URL } from './helpers.js';
@@ -61,6 +61,18 @@ describe('migrations and keys', () => {
       }),
     ).rejects.toThrow('boom');
     expect(await db.query("SELECT 1 FROM sample_source_settings WHERE key = 't'")).toEqual([]);
+  });
+
+  // Found by CI on PostgreSQL: the server closing an idle pooled connection crashed the process.
+  it.skipIf(!process.env.TEST_DATABASE_URL)('survives the server closing idle connections', async () => {
+    const [row] = await db.query<{ name: string }>('SELECT current_database() AS name');
+    const admin = await connect(process.env.TEST_DATABASE_URL!);
+    await admin.query('SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = $1', [
+      row!.name,
+    ]);
+    await admin.close();
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    expect(await db.query('SELECT 1 AS ok')).toEqual([{ ok: 1 }]);
   });
 
   // Real concurrency needs a real server; PGlite is single-connection.
