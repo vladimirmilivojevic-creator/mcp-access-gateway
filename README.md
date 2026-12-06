@@ -103,7 +103,12 @@ Docker images and Kubernetes manifests validated on every push.
 ## Architecture
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}} }%%
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+---
 flowchart LR
   subgraph clients["AI clients"]
     agent["Coding agent"]
@@ -230,7 +235,12 @@ Denials are explicit and machine-readable, for example
 ## CI
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}} }%%
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+---
 flowchart LR
   push["push or pull request"] --> gw["`**Gateway**
   lint, format, types
