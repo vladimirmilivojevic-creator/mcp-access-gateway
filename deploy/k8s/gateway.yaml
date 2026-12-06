@@ -1,0 +1,83 @@
+# Kubernetes manifests for running the gateway on AKS (or any cluster), e.g. synced by Argo CD.
+# The registry is a ConfigMap, so connecting a source is a reviewed Git change, not a new image:
+#   kubectl create configmap gateway-registry --from-file=registry.yaml=gateway/registry.yaml
+# DATABASE_URL comes from a Secret (on AKS: synced from Azure Key Vault by the CSI driver).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mcp-access-gateway
+  labels: { app: mcp-access-gateway }
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: mcp-access-gateway }
+  template:
+    metadata:
+      labels: { app: mcp-access-gateway }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: gateway
+          image: ghcr.io/vladimirmilivojevic-creator/mcp-access-gateway:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PUBLIC_URL
+              value: https://gateway.example.com
+            - name: CONSOLE_ORIGINS
+              value: https://console.example.com
+            - name: REGISTRY_FILE
+              value: /config/registry.yaml
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: { name: gateway-database, key: url }
+          volumeMounts:
+            - name: registry
+              mountPath: /config
+              readOnly: true
+          readinessProbe:
+            httpGet: { path: /health, port: 8080 }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 8080 }
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { cpu: "1", memory: 512Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+      volumes:
+        - name: registry
+          configMap: { name: gateway-registry }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mcp-access-gateway
+spec:
+  selector: { app: mcp-access-gateway }
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: mcp-access-gateway
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: mcp-access-gateway
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 70 }
