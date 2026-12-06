@@ -1,0 +1,57 @@
+# The registry is the only place where sources and AI clients are described.
+# Connecting a new source = adding one entry under `sources`. No platform code changes.
+# ${PUBLIC_URL} is replaced with the gateway's public URL when the file is loaded.
+
+clients:
+  - id: web-console
+    name: Web console
+    rateLimitPerMinute: 120
+    dailyTokenBudget: 500000
+    maxResultTokens: 3000
+  - id: coding-agent
+    name: Coding agent (terminal)
+    rateLimitPerMinute: 60
+    dailyTokenBudget: 200000
+    maxResultTokens: 2000
+  - id: github-copilot
+    name: GitHub Copilot
+    rateLimitPerMinute: 30
+    dailyTokenBudget: 100000
+    maxResultTokens: 1500
+
+sources:
+  - id: skills
+    name: Skills & Experience
+    description: Colleagues' skills, certifications and project experience.
+    url: ${PUBLIC_URL}/sources/skills/mcp
+    audience: ${PUBLIC_URL}/sources/skills
+    groups: [employees] # who may use this source at all
+    claims: [] # person claims the source receives besides `sub` (it needs none)
+    scopes: { read: skills:read, write: skills:write, index: skills:index }
+    index: { tool: export_profiles }
+    fetch: { tool: get_profile }
+    actions:
+      - name: update_my_skills
+        tool: update_my_skills
+        description: 'Add skills to your own profile. Arguments: { "add": ["skill", ...] }'
+        effect: write
+        groups: [employees]
+        pin: sha256:62df8a67d9bd5595046bf9696b391683f890399423eccc54f4b8d7d790f1e0c8
+
+  - id: documents
+    name: Official documents
+    description: Policies, guidelines, templates and project references.
+    url: ${PUBLIC_URL}/sources/documents/mcp
+    audience: ${PUBLIC_URL}/sources/documents
+    groups: [employees, contractors]
+    claims: [groups] # needed for the source's own access check per document
+    scopes: { read: documents:read, write: documents:write, index: documents:index }
+    index: { tool: export_documents }
+    fetch: { tool: get_document }
+    actions:
+      - name: flag_outdated
+        tool: flag_outdated
+        description: 'Ask the document owner to review an outdated document. Arguments: { "id": "document id", "note": "what is outdated" }'
+        effect: write
+        groups: [employees]
+        pin: sha256:238238ab372aaf82bf1e432292becc4f1d1eaeeea6cbda961d8503b076a4412a
