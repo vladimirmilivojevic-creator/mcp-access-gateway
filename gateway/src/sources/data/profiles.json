@@ -1,0 +1,263 @@
+[
+  {
+    "id": "ana.petrovic",
+    "name": "Ana Petrović",
+    "title": "Software Engineer",
+    "office": "Belgrade",
+    "skills": ["TypeScript", "Node.js", "React", "PostgreSQL", "REST APIs", "Docker"],
+    "certifications": ["AZ-900 Azure Fundamentals"],
+    "experience": [
+      {
+        "project": "Retail loyalty platform",
+        "industry": "Retail",
+        "role": "Full stack engineer",
+        "summary": "Built the customer portal in React and TypeScript and the Node.js APIs behind it; moved reporting queries to PostgreSQL views."
+      },
+      {
+        "project": "Internal developer portal",
+        "industry": "Internal",
+        "role": "Frontend engineer",
+        "summary": "Service catalogue and onboarding pages for new engineers, with search over team documentation."
+      }
+    ]
+  },
+  {
+    "id": "marko.ilic",
+    "name": "Marko Ilić",
+    "title": "Delivery Lead, MedTech",
+    "office": "Belgrade",
+    "skills": ["Delivery management", "IEC 62304", "ISO 14971", "Scrum", "Java", "Stakeholder management"],
+    "certifications": ["Professional Scrum Master I"],
+    "experience": [
+      {
+        "project": "Insulin pump companion app",
+        "industry": "MedTech",
+        "role": "Delivery lead",
+        "summary": "Led a team of nine building a regulated mobile companion app; ran the software development plan and risk management file for a class IIb device."
+      },
+      {
+        "project": "Clinical trial data hub",
+        "industry": "Pharma",
+        "role": "Engineering manager",
+        "summary": "Data platform collecting trial data from study sites, with validated releases and audit trails."
+      }
+    ]
+  },
+  {
+    "id": "lena.gruber",
+    "name": "Lena Gruber",
+    "title": "Security & Platform Lead",
+    "office": "Vienna",
+    "skills": [
+      "Keycloak",
+      "OAuth 2.0",
+      "OpenID Connect",
+      "Token exchange",
+      "Entra ID",
+      "Azure Kubernetes Service",
+      "Threat modelling",
+      "Bicep"
+    ],
+    "certifications": ["CISSP", "AZ-500 Azure Security Engineer"],
+    "experience": [
+      {
+        "project": "Bank identity platform",
+        "industry": "Banking",
+        "role": "Security architect",
+        "summary": "Designed the customer identity platform on Keycloak federated to Entra ID, including token exchange between internal services and step-up authentication for payments."
+      },
+      {
+        "project": "AKS landing zone",
+        "industry": "Insurance",
+        "role": "Platform lead",
+        "summary": "Kubernetes landing zone on Azure with Bicep, GitOps deployments with Argo CD and policy checks in the pipeline."
+      }
+    ]
+  },
+  {
+    "id": "jonas.keller",
+    "name": "Jonas Keller",
+    "title": "External contractor",
+    "office": "Zurich",
+    "skills": ["Python", "Data engineering", "Apache Spark", "Databricks"],
+    "certifications": [],
+    "experience": [
+      {
+        "project": "Energy trading analytics",
+        "industry": "Energy",
+        "role": "Data engineer (contract)",
+        "summary": "Spark pipelines that aggregate trading positions and market prices into daily risk reports."
+      }
+    ]
+  },
+  {
+    "id": "nikola.savic",
+    "name": "Nikola Savić",
+    "title": "Expert Software Engineer",
+    "office": "Belgrade",
+    "skills": ["Java", "Spring Boot", "Spring Cloud Gateway", "Kafka", "Kubernetes", "PostgreSQL"],
+    "certifications": ["CKAD Certified Kubernetes Application Developer"],
+    "experience": [
+      {
+        "project": "Payments platform migration",
+        "industry": "Banking",
+        "role": "Tech lead",
+        "summary": "Moved card payment processing from a mainframe batch to event-driven Spring services on Kubernetes, with Spring Cloud Gateway in front of thirty services."
+      }
+    ]
+  },
+  {
+    "id": "milica.jovanovic",
+    "name": "Milica Jovanović",
+    "title": "Data & AI Engineer",
+    "office": "Niš",
+    "skills": [
+      "Python",
+      "Embeddings",
+      "pgvector",
+      "Retrieval-augmented generation",
+      "LangGraph",
+      "Langfuse",
+      "Evaluation"
+    ],
+    "certifications": ["AI-102 Azure AI Engineer"],
+    "experience": [
+      {
+        "project": "Insurance claims assistant",
+        "industry": "Insurance",
+        "role": "AI engineer",
+        "summary": "Retrieval-augmented assistant over policy documents with pgvector, an evaluation set of 300 questions and tracing in Langfuse to compare prompts and models."
+      },
+      {
+        "project": "Semantic search for engineering wiki",
+        "industry": "Internal",
+        "role": "Search engineer",
+        "summary": "Hybrid keyword and vector search over the engineering wiki, ranking tuned with click data."
+      }
+    ]
+  },
+  {
+    "id": "stefan.huber",
+    "name": "Stefan Huber",
+    "title": "Principal Consultant",
+    "office": "Vienna",
+    "skills": [
+      "Software architecture",
+      "Domain-driven design",
+      "Azure",
+      "EU AI Act",
+      "Responsible AI",
+      "Workshops"
+    ],
+    "certifications": ["TOGAF 9"],
+    "experience": [
+      {
+        "project": "AI governance framework",
+        "industry": "Banking",
+        "role": "Lead consultant",
+        "summary": "Defined AI use-case intake, risk classification under the EU AI Act, logging and human-oversight requirements for a retail bank."
+      }
+    ]
+  },
+  {
+    "id": "jelena.markovic",
+    "name": "Jelena Marković",
+    "title": "Advanced Software Engineer",
+    "office": "Novi Pazar",
+    "skills": [".NET", "C#", "Azure Functions", "Cosmos DB", "Application Insights", "k6"],
+    "certifications": ["AZ-204 Azure Developer"],
+    "experience": [
+      {
+        "project": "Rail maintenance platform",
+        "industry": "Mobility",
+        "role": "Backend engineer",
+        "summary": "Event processing for sensor data from trains on Azure Functions; load tests with k6 before every release and dashboards in Application Insights."
+      }
+    ]
+  },
+  {
+    "id": "luka.todorovic",
+    "name": "Luka Todorović",
+    "title": "DevOps Engineer",
+    "office": "Belgrade",
+    "skills": [
+      "GitLab CI",
+      "Argo CD",
+      "Terraform",
+      "Bicep",
+      "Helm",
+      "Prometheus",
+      "Azure Kubernetes Service"
+    ],
+    "certifications": ["CKA Certified Kubernetes Administrator"],
+    "experience": [
+      {
+        "project": "Medical imaging cloud",
+        "industry": "MedTech",
+        "role": "DevOps engineer",
+        "summary": "GitOps delivery with Argo CD to AKS clusters in two regions, GitLab CI pipelines with signed images and automated rollbacks."
+      }
+    ]
+  },
+  {
+    "id": "sara.brunner",
+    "name": "Sara Brunner",
+    "title": "Mobile Engineer",
+    "office": "Zurich",
+    "skills": ["Kotlin", "Swift", "Bluetooth Low Energy", "Flutter", "Medical device software"],
+    "certifications": [],
+    "experience": [
+      {
+        "project": "Insulin pump companion app",
+        "industry": "MedTech",
+        "role": "Mobile engineer",
+        "summary": "Bluetooth Low Energy pairing and secure messaging between the phone app and the pump; unit and integration tests for IEC 62304 class B items."
+      }
+    ]
+  },
+  {
+    "id": "petar.nikolic",
+    "name": "Petar Nikolić",
+    "title": "Expert Security Engineer",
+    "office": "Belgrade",
+    "skills": [
+      "Penetration testing",
+      "Threat modelling",
+      "OWASP",
+      "Prompt injection",
+      "MCP security",
+      "Secure code review"
+    ],
+    "certifications": ["OSCP"],
+    "experience": [
+      {
+        "project": "AI assistant red teaming",
+        "industry": "Internal",
+        "role": "Security engineer",
+        "summary": "Tested coding assistants and MCP servers for prompt injection, tool poisoning and data exfiltration; wrote the review checklist for AI-generated code in the identity path."
+      }
+    ]
+  },
+  {
+    "id": "eva.steiner",
+    "name": "Eva Steiner",
+    "title": "Knowledge Manager",
+    "office": "Vienna",
+    "skills": [
+      "Knowledge management",
+      "Information architecture",
+      "Confluence",
+      "Content curation",
+      "Taxonomies"
+    ],
+    "certifications": [],
+    "experience": [
+      {
+        "project": "Project reference library",
+        "industry": "Internal",
+        "role": "Owner",
+        "summary": "Curates project references and official documents, keeps owners and review dates current, and maintains the skills taxonomy."
+      }
+    ]
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "ai-coding-assistants",
+    "title": "Guideline: using AI coding assistants",
+    "classification": "internal",
+    "groups": ["employees", "contractors"],
+    "owner": "petar.nikolic",
+    "updated": "2026-09-15",
+    "body": "AI coding assistants such as GitHub Copilot and terminal coding agents are approved for client and internal work when they connect through the governed access layer. Never paste client code or data into tools that are not on the approved list.\n\nYou stay the author of every change. Read AI-generated code line by line before you commit it, run the tests, and say in the merge request which parts were generated.\n\nCode in the identity path (login, token handling, permission checks, cryptography) needs a second human reviewer, even when the change looks small. Typical problems in generated code are missing audience checks, tokens written to logs, and permission checks that fail open.\n\nReport suspicious assistant behaviour, for example a tool asking for secrets or for files outside the project, to the security team."
+  },
+  {
+    "id": "secure-development",
+    "title": "Standard: secure development lifecycle",
+    "classification": "internal",
+    "groups": ["employees"],
+    "owner": "lena.gruber",
+    "updated": "2026-06-02",
+    "body": "Every project keeps a threat model that is updated when the architecture changes. Use STRIDE for new components and review the model at the start of each release.\n\nDependencies are scanned in the pipeline and critical findings block the release. Secrets live in a key vault, never in the repository or in pipeline variables in plain text.\n\nSecurity tests run in CI: static analysis, dependency scanning and, for web applications, an authenticated dynamic scan before each production release.\n\nAccess to production follows least privilege and is reviewed every quarter by the project's delivery lead."
+  },
+  {
+    "id": "client-confidentiality",
+    "title": "Handling client-confidential information",
+    "classification": "internal",
+    "groups": ["employees", "contractors"],
+    "owner": "eva.steiner",
+    "updated": "2026-04-20",
+    "body": "Client-confidential information is anything a client shares under an NDA or anything that identifies the client's products, plans or people. It is classified confidential and is visible only to the project team.\n\nDo not copy confidential information into documents or systems with a wider audience, such as the skills directory, public case studies or general chat channels. Describe your experience in neutral terms instead, for example 'regulated medical device app' rather than the client and product name.\n\nAI assistants must follow the same rule. The access layer blocks write actions to other systems after an assistant has read confidential data in the same session."
+  },
+  {
+    "id": "travel-expenses-serbia",
+    "title": "Policy: travel and expenses (Serbia)",
+    "classification": "internal",
+    "groups": ["employees"],
+    "owner": "eva.steiner",
+    "updated": "2026-01-10",
+    "body": "Business travel is booked through the travel desk at least ten working days in advance. Economy class is the default for flights under six hours.\n\nDaily allowances follow the national regulation for the destination country. Keep receipts for hotels, taxis and public transport and submit the expense report within thirty days after the trip.\n\nTravel between the Belgrade office and the Niš and Novi Pazar hubs is reimbursed by train or bus; car use needs approval from your line manager."
+  },
+  {
+    "id": "remote-work",
+    "title": "Policy: remote and hybrid work",
+    "classification": "internal",
+    "groups": ["employees"],
+    "owner": "eva.steiner",
+    "updated": "2026-03-01",
+    "body": "Colleagues can work remotely from anywhere in the country of their employment contract. Teams agree on core collaboration hours and on regular days together at the office or at the client.\n\nWorking from another country for more than a few days needs approval because of tax and social security rules. Client sites may have their own rules on remote access and devices, and those always take precedence."
+  },
+  {
+    "id": "engineer-onboarding",
+    "title": "Checklist: onboarding a new engineer to a project",
+    "classification": "internal",
+    "groups": ["employees", "contractors"],
+    "owner": "eva.steiner",
+    "updated": "2026-08-05",
+    "body": "Before day one: request accounts for the client systems, the repository and the pipeline; confirm the NDA and any background checks the client requires.\n\nFirst week: walk through the architecture, the threat model and the definition of done. Pair with a team member on a small change that goes all the way to production.\n\nAfter one month: the new engineer reviews this checklist and suggests improvements to the knowledge manager."
+  },
+  {
+    "id": "eu-ai-act-checklist",
+    "title": "Checklist: EU AI Act logging and human oversight",
+    "classification": "internal",
+    "groups": ["employees"],
+    "owner": "stefan.huber",
+    "updated": "2026-10-12",
+    "body": "Classify each AI use case before the project starts: prohibited, high-risk, limited risk with transparency duties, or minimal risk. Record the classification and the reasoning.\n\nHigh-risk systems need automatic logging of events over their lifetime so that results can be traced: who used the system, with which input, which output, and which human decided. Keep logs tamper-evident and retain them for the period the regulation requires.\n\nHuman oversight means a named person can understand the output, decide not to use it, and stop the system. Agents may prepare changes, but a person approves, merges and deploys.\n\nProvide transparency to users: tell people when they interact with an AI system and mark generated content where required."
+  },
+  {
+    "id": "aks-platform-guidelines",
+    "title": "Guideline: running services on Azure Kubernetes Service",
+    "classification": "internal",
+    "groups": ["engineering", "security"],
+    "owner": "luka.todorovic",
+    "updated": "2026-07-18",
+    "body": "Infrastructure is defined in Bicep and deployed through the pipeline; manual changes in the portal are reverted. Applications are delivered with Argo CD from a Git repository per environment.\n\nEvery workload sets resource requests and limits, readiness and liveness probes, and a horizontal pod autoscaler where load varies. Secrets come from Azure Key Vault through the CSI driver.\n\nIngress goes through Azure Front Door with a web application firewall. Images are pulled only from the company's Azure Container Registry and must be signed."
+  },
+  {
+    "id": "keycloak-realm-guide",
+    "title": "Guide: Keycloak realm configuration and token exchange",
+    "classification": "internal",
+    "groups": ["engineering", "security"],
+    "owner": "lena.gruber",
+    "updated": "2026-09-30",
+    "body": "Keycloak federates to Entra ID; people sign in with their company account and get groups from Entra ID. Realm configuration, clients and mappers are exported to Git and applied by the pipeline.\n\nServices that call other services use standard token exchange (RFC 8693). The calling service presents the user's token and asks for a token whose audience is the downstream service. The new token carries only the scopes the downstream service needs and an act claim naming the caller.\n\nKeep access tokens short-lived, validate issuer, audience and expiry in every service, and never forward the original user token downstream."
+  },
+  {
+    "id": "adr-template",
+    "title": "Template: architecture decision record",
+    "classification": "internal",
+    "groups": ["employees", "contractors"],
+    "owner": "stefan.huber",
+    "updated": "2025-11-03",
+    "body": "Title: a short phrase naming the decision.\n\nContext: the forces at play, including constraints from the client, regulation and the existing system.\n\nDecision: what we will do, in full sentences.\n\nConsequences: what becomes easier, what becomes harder, and what we will need to revisit. Link the ADR from the code or configuration it affects."
+  },
+  {
+    "id": "medtech-insulin-pump",
+    "title": "Project reference: insulin pump companion app",
+    "classification": "confidential",
+    "groups": ["project-medtech"],
+    "owner": "marko.ilic",
+    "updated": "2026-05-22",
+    "body": "Client: a European maker of insulin pumps (name under NDA). Product: the companion smartphone app for the next pump generation, a class IIb medical device.\n\nScope: Bluetooth Low Energy pairing, therapy history, remote bolus calculation and alarms. The software development plan follows IEC 62304, risk management follows ISO 14971, and usability engineering follows IEC 62366.\n\nTeam: nine people from Belgrade and Zurich. Release 1.0 passed the notified body audit in March 2026; the next release adds continuous glucose monitor integration.\n\nLessons: start the risk file in the first sprint, automate traceability from requirements to tests, and plan two full cycles of usability testing."
+  },
+  {
+    "id": "banking-payments-migration",
+    "title": "Project reference: payments platform migration",
+    "classification": "confidential",
+    "groups": ["project-banking"],
+    "owner": "nikola.savic",
+    "updated": "2026-02-14",
+    "body": "Client: a Swiss retail bank (name under NDA). Card payment processing moved from mainframe batch jobs to event-driven services on Kubernetes over eighteen months, with zero unplanned downtime.\n\nThe migration ran both systems in parallel and compared every transaction before switching traffic per card product. Spring Cloud Gateway handles routing and authentication for thirty services."
+  },
+  {
+    "id": "rail-predictive-maintenance",
+    "title": "Public case study: predictive maintenance for a rail operator",
+    "classification": "public",
+    "groups": [],
+    "owner": "eva.steiner",
+    "updated": "2025-12-01",
+    "body": "A rail operator wanted to replace parts before they fail rather than on a fixed schedule. Sensor data from bogies and doors streams into a cloud platform where models predict failures days in advance.\n\nThe team built the data pipeline, the prediction service and a planning view for the maintenance depot. Unplanned train withdrawals dropped noticeably in the first year, and depot planners now schedule work around predicted failures."
+  },
+  {
+    "id": "incident-response",
+    "title": "Runbook: security incident response",
+    "classification": "internal",
+    "groups": ["employees"],
+    "owner": "lena.gruber",
+    "updated": "2026-08-28",
+    "body": "If you suspect a security incident, for example a leaked secret, unusual access in the audit log or a compromised laptop, report it to the security team immediately through the incident channel. Do not try to investigate alone.\n\nThe security team classifies the incident, contains it (revoke tokens, rotate secrets, isolate machines) and informs the client within the time agreed in the contract.\n\nAfter the incident, the team writes a blameless post-mortem with actions and owners."
+  }
+]
