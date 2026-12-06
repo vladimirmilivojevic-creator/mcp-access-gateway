@@ -3,11 +3,14 @@ name: CI
 on:
   push:
     branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
   pull_request:
+    paths-ignore: ["**.md", "docs/**"]
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # cancel superseded runs on pull requests only, so every commit on main gets a result
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   gateway:
