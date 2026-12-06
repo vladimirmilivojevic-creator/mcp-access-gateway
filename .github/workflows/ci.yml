@@ -1,0 +1,129 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gateway:
+    name: Gateway (lint, types, tests on PostgreSQL + pgvector, load test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: gateway
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: gateway/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - name: Tests with coverage gate
+        run: npm run test:coverage
+      - name: Coverage summary
+        run: |
+          node -e "const c=require('./coverage/coverage-summary.json').total; console.log('| metric | % |\n|---|---|'); for (const k of ['lines','statements','functions','branches']) console.log('| '+k+' | '+c[k].pct+' |')" >> "$GITHUB_STEP_SUMMARY"
+      - run: npm run build
+      - name: Registry pins match the sample sources
+        run: npm run pins | tee pins.txt && ! grep -q CHANGED pins.txt
+      - name: Start the gateway for the load test (limits raised for this run only)
+        run: |
+          sed -E 's/rateLimitPerMinute: [0-9]+/rateLimitPerMinute: 1000000/; s/dailyTokenBudget: [0-9]+/dailyTokenBudget: 1000000000/' registry.yaml > /tmp/registry.loadtest.yaml
+          createdb_url=postgresql://postgres:postgres@localhost:5432/postgres
+          psql "$createdb_url" -c 'CREATE DATABASE loadtest'
+          DATABASE_URL=postgresql://postgres:postgres@localhost:5432/loadtest REGISTRY_FILE=/tmp/registry.loadtest.yaml AUDIT_STDOUT=false node dist/main.js &
+          for i in $(seq 1 60); do curl -sf http://localhost:8080/health && break; sleep 1; done
+      - uses: grafana/setup-k6-action@v1
+      - name: k6 load test (p95 < 800 ms, errors < 1%)
+        run: k6 run -e API_URL=http://localhost:8080 loadtest/search.js
+
+  console:
+    name: Console (lint, types, format, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run format:check
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8080
+
+  e2e:
+    name: End-to-end (Playwright, gateway on PostgreSQL)
+    runs-on: ubuntu-latest
+    needs: [gateway, console]
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: e2e
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: gateway
+      - run: npm ci
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8080
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: npm run e2e
+        working-directory: web
+        env:
+          CI: "true"
+          E2E_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: web/playwright-report
+          retention-days: 7
+
+  docker:
+    name: Docker images and Kubernetes manifests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build
+      - name: Validate Kubernetes manifests (kubeconform)
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
+          ./kubeconform -strict -summary deploy/k8s/
