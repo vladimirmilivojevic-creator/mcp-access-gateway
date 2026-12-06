@@ -1,0 +1,74 @@
+{
+  "tokens": {
+    "Who in Belgrade knows Kubernetes and Keycloak?": [
+      "who",
+      "in",
+      "belgrade",
+      "knows",
+      "ku",
+      "##ber",
+      "##net",
+      "##es",
+      "and",
+      "key",
+      "##cl",
+      "##oa",
+      "##k",
+      "?"
+    ],
+    "Žurich € überprüfung": ["zurich", "€", "uber", "##pr", "##uf", "##ung"],
+    "RFC 8693 token-exchange (OAuth 2.0)": [
+      "rfc",
+      "86",
+      "##9",
+      "##3",
+      "token",
+      "-",
+      "exchange",
+      "(",
+      "o",
+      "##au",
+      "##th",
+      "2",
+      ".",
+      "0",
+      ")"
+    ],
+    "Niš, Novi Pazar & Zürich: hybrid work!": [
+      "ni",
+      "##s",
+      ",",
+      "novi",
+      "paz",
+      "##ar",
+      "&",
+      "zurich",
+      ":",
+      "hybrid",
+      "work",
+      "!"
+    ],
+    "e-mail: ana.petrovic@example.com": [
+      "e",
+      "-",
+      "mail",
+      ":",
+      "ana",
+      ".",
+      "pet",
+      "##rov",
+      "##ic",
+      "@",
+      "example",
+      ".",
+      "com"
+    ],
+    "日本語 text": ["日", "本", "語", "text"]
+  },
+  "vectorsFirst8": {
+    "Who in Belgrade knows Kubernetes and Keycloak?": [
+      0.22217, 0.01469, -0.04874, -0.3003, 0.18003, 0.10889, -0.04305, 0.20161
+    ],
+    "Žurich € überprüfung": [0.12355, 0.0635, -0.00026, -0.14933, 0.05006, 0.19838, 0.12442, 0.03552]
+  }
+}
